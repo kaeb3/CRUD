@@ -9,8 +9,5 @@ Route::get('/', function () {
 
 use App\Http\Controllers\AlumnosController;
 
-Route::get('/', [AlumnosController::class, 'index']);
-Route::resource('alumnos', AlumnosController::class);
 
-
-// Route::get('/alumnos/crear', [AlumnosController::class, 'crear'])´->name('alumnos.crear');
+Route::get('/alumnos/index', [AlumnosController::class, 'index'])->name('alumnos.index');

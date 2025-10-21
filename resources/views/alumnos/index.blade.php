@@ -10,8 +10,7 @@
                 {{ session('success') }}
             </div>
         @endif
-
-        <a href="{{ route('alumnos.create') }}" class="btn btn-primary mb-3">➕ Nuevo Alumno</a>
+        
 
         <table class="table table-bordered table-striped">
             <thead>
