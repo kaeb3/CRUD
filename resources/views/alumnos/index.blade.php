@@ -1,15 +1,10 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Lista de Alumnos</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-</head>
-<body class="p-4">
+@extends('layouts.app')
 
+@section('content')
     <div class="container">
         <h1 class="mb-4">Listado de Alumnos</h1>
 
+        {{-- Mensaje de éxito --}}
         @if(session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
@@ -59,7 +54,4 @@
             </tbody>
         </table>
     </div>
-
-</body>
-</html>
-
+@endsection
