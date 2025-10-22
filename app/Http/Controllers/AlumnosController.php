@@ -3,65 +3,101 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Alumno;
 
 class AlumnosController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Mostrar listado de alumnos
      */
     public function index()
     {
-        
-    $alumnos = \App\Models\Alumno::all();
-    return view('alumnos.index', compact('alumnos')); 
-
+        $alumnos = Alumno::all();
+        return view('alumnos.index', compact('alumnos'));
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Mostrar formulario para crear un alumno
      */
     public function create()
     {
-        //
+        return view('alumnos.create');
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Guardar un nuevo alumno
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'codigo' => 'required|unique:alumnos,codigo|max:10',
+            'nombre' => 'required|string|max:100',
+            'correo' => 'required|email|unique:alumnos,correo',
+            'fecha_nacimiento' => 'required|date',
+            'sexo' => 'required|in:M,F',
+            'carrera' => 'required|string|max:100',
+        ]);
+
+        Alumno::create($request->only([
+            'codigo',
+            'nombre',
+            'correo',
+            'fecha_nacimiento',
+            'sexo',
+            'carrera'
+        ]));
+
+        return redirect()->route('alumnos.index')->with('success', 'Alumno creado correctamente.');
     }
 
     /**
-     * Display the specified resource.
+     * Mostrar detalles de un alumno específico
      */
-    public function show(string $id)
+    public function show(Alumno $alumno)
     {
-        //
+        return view('alumnos.show', compact('alumno'));
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Mostrar formulario para editar un alumno
      */
-    public function edit(string $id)
+    public function edit(Alumno $alumno)
     {
-        //
+        return view('alumnos.edit', compact('alumno'));
     }
 
     /**
-     * Update the specified resource in storage.
+     * Actualizar un alumno
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Alumno $alumno)
     {
-        //
+        $request->validate([
+            'codigo' => 'required|unique:alumnos,codigo,'.$alumno->id.'|max:10',
+            'nombre' => 'required|string|max:100',
+            'correo' => 'required|email|unique:alumnos,correo,'.$alumno->id,
+            'fecha_nacimiento' => 'required|date',
+            'sexo' => 'required|in:M,F',
+            'carrera' => 'required|string|max:100',
+        ]);
+
+        $alumno->update($request->only([
+            'codigo',
+            'nombre',
+            'correo',
+            'fecha_nacimiento',
+            'sexo',
+            'carrera'
+        ]));
+
+        return redirect()->route('alumnos.index')->with('success', 'Alumno actualizado correctamente.');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Eliminar un alumno
      */
-    public function destroy(string $id)
+    public function destroy(Alumno $alumno)
     {
-        //
+        $alumno->delete();
+        return redirect()->route('alumnos.index')->with('success', 'Alumno eliminado correctamente.');
     }
 }
