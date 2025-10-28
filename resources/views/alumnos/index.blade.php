@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="card animate__animated animate__fadeInUp p-4">
-    <h2> ⋆𐙚 ̊.Lista de Alumnos ⋆𐙚 ̊.</h2>
+    <h2> ⋆𐙚 ̊. Lista de Alumnos ⋆𐙚 ̊.</h2>
 
 @if(session('success'))
     <div class="alert alert-success">{{ session('success') }}</div>

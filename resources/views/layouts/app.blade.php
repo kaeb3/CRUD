@@ -17,7 +17,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
     <style>
         body {
-            background-color: #fff7fa;
+            background-image:url('https://i.pinimg.com/736x/dc/fa/ab/dcfaabb0314da3e84c26194c0cca3820.jpg');
             font-family: 'Poppins', sans-serif;
             color: #4a3c4c;
         }
