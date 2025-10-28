@@ -2,13 +2,13 @@
 
 @section('content')
 <div class="card animate__animated animate__fadeInUp p-4">
-    <h2>Lista de Alumnos 🌸</h2>
+    <h2> ⋆𐙚 ̊.Lista de Alumnos ⋆𐙚 ̊.</h2>
 
 @if(session('success'))
     <div class="alert alert-success">{{ session('success') }}</div>
 @endif
 
-<a href="{{ route('alumnos.create') }}" class="btn btn-coquette mb-3">➕ Añadir alumno</a>
+<a href="{{ route('alumnos.create') }}" class="btn btn-coquette mb-3">✦ Añadir alumno</a>
 
 <table class="table table-striped align-middle">
     <thead>
@@ -40,5 +40,6 @@
         @endforeach
     </tbody>
 </table>
+</div>
 
 @endsection

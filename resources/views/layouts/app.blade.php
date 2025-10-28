@@ -1,12 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
-<head <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>> 
+<head> 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>✨ CRUD de Alumnos ✨</title>
+    <title>⋆. 𐙚˚࿔ CRUD de Alumnos 𝜗𝜚˚⋆</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+    /* Suaviza las animaciones de Animate.css */
+    .animate__animated {
+        --animate-duration: 2.0s;  
+    }
+</style>
 
-    <!-- Tipografía y estilo coquette -->
+    <!-- Estilo coquette -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
     <style>
         body {
@@ -60,7 +67,7 @@
 <body>
     <nav class="navbar navbar-expand-lg">
         <div class="container">
-            <a class="navbar-brand" href="{{ route('alumnos.index') }}">🌸 Panel de Alumnos</a>
+            <a class="navbar-brand" href="{{ route('alumnos.index') }}">❀ Panel de Alumnos</a>
         </div>
     </nav>
 
@@ -69,7 +76,7 @@
     </div>
 
     <footer>
-        <p>✨ Creado con amor ✨</p>
+        <p>꒷꒦︶꒷꒦︶ ๋ ࣭ ⭑꒷꒦ Creado con amor ꒷꒦︶꒷꒦︶ ๋ ࣭ ⭑꒷꒦</p>
     </footer>
 </body>
 </html>
