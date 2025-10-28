@@ -1,52 +1,44 @@
 @extends('layouts.app')
 
 @section('content')
-<h1>Listado de Alumnos</h1>
+<div class="card animate__animated animate__fadeInUp p-4">
+    <h2>Lista de Alumnos 🌸</h2>
 
 @if(session('success'))
     <div class="alert alert-success">{{ session('success') }}</div>
 @endif
 
-<a href="{{ route('alumnos.create') }}" class="btn btn-primary mb-3">➕ Nuevo Alumno</a>
+<a href="{{ route('alumnos.create') }}" class="btn btn-coquette mb-3">➕ Añadir alumno</a>
 
-<table class="table table-bordered table-striped">
+<table class="table table-striped align-middle">
     <thead>
         <tr>
-            <th>ID</th>
             <th>Código</th>
             <th>Nombre</th>
             <th>Correo</th>
-            <th>Fecha Nacimiento</th>
-            <th>Sexo</th>
             <th>Carrera</th>
             <th>Acciones</th>
         </tr>
     </thead>
     <tbody>
-        @forelse($alumnos as $alumno)
+        @foreach($alumnos as $alumno)
         <tr>
-            <td>{{ $alumno->id }}</td>
             <td>{{ $alumno->codigo }}</td>
             <td>{{ $alumno->nombre }}</td>
             <td>{{ $alumno->correo }}</td>
-            <td>{{ $alumno->fecha_nacimiento }}</td>
-            <td>{{ $alumno->sexo }}</td>
             <td>{{ $alumno->carrera }}</td>
             <td>
-                <a href="{{ route('alumnos.show', $alumno) }}" class="btn btn-info btn-sm">👁 Ver</a>
-                <a href="{{ route('alumnos.edit', $alumno) }}" class="btn btn-warning btn-sm">✏️ Editar</a>
-                <form action="{{ route('alumnos.destroy', $alumno) }}" method="POST" style="display:inline;">
+                <a href="{{ route('alumnos.show', $alumno->id) }}" class="btn btn-secondary btn-sm">Ver</a>
+                <a href="{{ route('alumnos.edit', $alumno->id) }}" class="btn btn-warning btn-sm">Editar</a>
+                <form action="{{ route('alumnos.destroy', $alumno->id) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Estás segura de eliminar a {{ $alumno->nombre }}? 💔')">
                     @csrf
                     @method('DELETE')
-                    <button class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar este alumno?')">🗑 Eliminar</button>
+                    <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
                 </form>
             </td>
         </tr>
-        @empty
-        <tr>
-            <td colspan="8" class="text-center">No hay alumnos registrados.</td>
-        </tr>
-        @endforelse
+        @endforeach
     </tbody>
 </table>
+
 @endsection

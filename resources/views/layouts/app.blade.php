@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
+<head <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>> 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>✨ CRUD de Alumnas ✨</title>
+    <title>✨ CRUD de Alumnos ✨</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Tipografía y estilo coquette -->
@@ -60,7 +60,7 @@
 <body>
     <nav class="navbar navbar-expand-lg">
         <div class="container">
-            <a class="navbar-brand" href="{{ route('alumnos.index') }}">🌸 Panel de Alumnas</a>
+            <a class="navbar-brand" href="{{ route('alumnos.index') }}">🌸 Panel de Alumnos</a>
         </div>
     </nav>
 
@@ -69,7 +69,7 @@
     </div>
 
     <footer>
-        <p>✨ Creado con amor por Kae ✨</p>
+        <p>✨ Creado con amor ✨</p>
     </footer>
 </body>
 </html>
